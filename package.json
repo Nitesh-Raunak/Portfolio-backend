@@ -1,24 +1,29 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "backend for data collection of portfolio",
-  "license": "ISC",
-  "author": "Nitesh Gupta",
-  "type": "module",
+  "description": "Backend for data collection of portfolio",
   "main": "index.js",
+  "type": "module",
   "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
+  "engines": {
+  "node": ">=22.0.0 <23.0.0"
+},
+
+
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^17.2.2",
     "express": "^5.1.0",
-    "mongoose": "^8.18.2",
-    "next": "^15.5.4",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "mongoose": "^8.18.2"
   },
   "devDependencies": {
-    "@types/node": "^24.5.2"
-  }
+    "@types/node": "^24.5.2",
+    "nodemon": "^3.0.2"
+  },
+  "author": "Nitesh Gupta",
+  "license": "ISC"
 }

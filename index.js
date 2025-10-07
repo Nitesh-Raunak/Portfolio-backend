@@ -8,11 +8,25 @@ dotenv.config();
 connectDB();
 
 const app = express();
-app.use(cors());
+
+// ✅ CORS — safer for production
+app.use(
+  cors({
+    origin: process.env.CLIENT_ORIGIN || "*", // <-- set your Vercel URL later CLIENT_URL
+  })
+);
+
+// ✅ Parse JSON
 app.use(express.json());
 
-// API routes
+// ✅ API routes
 app.use("/api/contact", contactRoutes);
 
+// ✅ PORT handling for Render
 const PORT = process.env.PORT || 5000;
+
+app.get("/", (req, res) => {
+  res.send("Backend is live 🚀");
+});
+
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
