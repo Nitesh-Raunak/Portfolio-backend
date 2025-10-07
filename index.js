@@ -12,7 +12,7 @@ const app = express();
 // ✅ CORS — safer for production
 app.use(
   cors({
-    origin: process.env.CLIENT_ORIGIN || "*", // <-- set your Vercel URL later CLIENT_URL
+    origin: process.env.CLIENT_ORIGIN || "*", // <-- set your Vercel URL later
   })
 );
 
