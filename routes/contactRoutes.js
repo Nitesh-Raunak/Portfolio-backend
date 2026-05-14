@@ -1,13 +1,19 @@
 import express from "express";
-import { saveMessage,getMessages } from "../controllers/contactController.js";
+import { saveMessage, getMessages } from "../controllers/contactController.js";
 
 const router = express.Router();
 
-// Save a message
+// Public: submit a message
 router.post("/", saveMessage);
 
-// Get all messages
-router.get("/", getMessages);
+// Protected: view messages (requires x-admin-secret header)
+router.get("/", (req, res, next) => {
+  const secret = req.headers["x-admin-secret"];
+  if (!secret || secret !== process.env.ADMIN_SECRET) {
+    return res.status(401).json({ success: false, message: "Unauthorized" });
+  }
+  next();
+}, getMessages);
 
 export default router;
 
