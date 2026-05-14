@@ -7,7 +7,6 @@ import connectDB from "./config/db.js";// Database connection
 import contactRoutes from "./routes/contactRoutes.js";// Contact routes
 
 dotenv.config();
-connectDB();
 
 const app = express();
 
@@ -22,7 +21,7 @@ app.use(
   cors({
     origin: [process.env.CLIENT_ORIGIN, "http://localhost:3000"],
     methods: ["GET", "POST"],
-    allowedHeaders: ["Content-Type"],
+    allowedHeaders: ["Content-Type", "x-admin-secret"],
     credentials: true,
   })
 );
@@ -52,5 +51,8 @@ app.use((err, req, res, next) => {
 });
 
 // ✅ PORT
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+const PORT = process.env.PORT || 10000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+  connectDB();
+});
